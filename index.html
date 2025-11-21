@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <html>
+  <body>
+
+    <!-- your whole website here -->
+
+    <!-- your contact form here -->
+
+    <!-- PUT THE JAVASCRIPT RIGHT HERE 👇 -->
+    <script>
+      const form = document.getElementById("contactForm");
+      const modal = document.getElementById("confirmModal");
+      const confirmBtn = document.getElementById("confirmBtn");
+      const cancelBtn = document.getElementById("cancelBtn");
+
+      form.addEventListener("submit", function(event) {
+        event.preventDefault();
+        modal.style.display = "flex";
+      });
+
+      confirmBtn.addEventListener("click", function () {
+        form.submit();
+      });
+
+      cancelBtn.addEventListener("click", function () {
+        modal.style.display = "none";
+      });
+    </script>
+    <!-- END OF JAVASCRIPT -->
+
+  </body>
+</html>
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Portfolio - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CONFIRMATION MODAL -->
+<div id="confirmModal" style="
+display:none;
+position:fixed;
+top:0; left:0;
+width:100%; height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+z-index: 9999;
+">
+<div style="
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  width:300px;
+  text-align:center;
+">
+  <p>Are you sure you want to submit this form?</p>
+  <button id="confirmBtn">Yes, Submit</button>
+  <button id="cancelBtn">Cancel</button>
+</div>
+</div>
+
+
+    <header>
+        <nav>
+            <h2 class="logo">Diamond</h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <img 
+    width="200"
+    src="diamond.jpg.jpg" 
+    alt="Diamond Photo" 
+    id="myPhoto"
+>
+
+    <section class="hero">
+        <div class="text">
+            <h1>Hello, I'm <span>Diamond N. Karmon</span></h1>
+            <p>I study IT Database Administration at Starz University.
+                 I love tech, learning new things, and creating solutions that make life easier. Every day, 
+                 I’m working to become the best version of myself.</p>
+        
+    </section>
+
+    <!-- Modal for the photo -->
+    <div class="modal" id="photoModal">
+        <div class="modal-content">
+            <span class="close" id="closePhotoModal">&times;</span>
+            <h2>About Me</h2>
+            <p>Hi, I’m Diamond N. Karmon — an IT Database Administration student at Starz University.
+                   I’m passionate about technology, problem-solving,
+                   and building myself into a skilled IT professional.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+</body>
+</html>

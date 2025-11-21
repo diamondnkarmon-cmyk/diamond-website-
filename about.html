@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Diamond</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <h2 class="logo">Diamond</h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About Me</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="about-container">
+        <div class="about-header">
+            <h1>About Me</h1>
+            <p class="tagline">IT Database Administration Student | Problem Solver | Future Tech Leader</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <div class="intro-section">
+                    <h2>Hello, I'm Diamond N. Karmon</h2>
+                    <p>
+                        I'm a dedicated IT Database Administration student at Starz University, 
+                        passionate about technology and its potential to transform the world. 
+                        My journey in IT is driven by a curiosity for how data shapes our digital 
+                        landscape and a commitment to creating solutions that make life easier 
+                        and more efficient.
+                    </p>
+                </div>
+
+                <div class="education-section">
+                    <h3>🎓 Education & Background</h3>
+                    <div class="education-item">
+                        <h4>Starz University</h4>
+                        <p class="degree">IT Database Administration</p>
+                        <p class="time-period">Sophomore Student</p>
+                        <p>Focusing on database management systems, data modeling, SQL optimization, 
+                           and data security principles.</p>
+                    </div>
+                </div>
+
+                <div class="skills-section">
+                    <h3>💻 Skills & Interests</h3>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h4>Technical Skills</h4>
+                            <ul>
+                                <li>Database Management</li>
+                                <li>SQL Programming</li>
+                                <li>Data Modeling</li>
+                                <li>Problem Solving</li>
+                                <li>System Analysis</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
+                            <h4>Areas of Interest</h4>
+                            <ul>
+                                <li>Database Optimization</li>
+                                <li>Data Security</li>
+                                <li>Cloud Databases</li>
+                                <li>Big Data Analytics</li>
+                                <li>Digital Transformation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mission-section">
+                    <h3>🚀 My Mission</h3>
+                    <p>
+                        I believe in the power of well-structured data to drive innovation and 
+                        create meaningful solutions. My goal is to become a database professional 
+                        who not only manages data efficiently but also contributes to building 
+                        systems that solve real-world problems and improve user experiences.
+                    </p>
+                </div>
+
+                <div class="future-goals">
+                    <h3>🌟 Future Aspirations</h3>
+                    <p>
+                        I'm excited to continue growing in the field of database administration, 
+                        exploring emerging technologies, and contributing to projects that make 
+                        a positive impact. I'm particularly interested in how database systems 
+                        can support sustainable development and educational initiatives in Liberia 
+                        and beyond.
+                    </p>
+                </div>
+            </div>
+
+            <div class="about-sidebar">
+                <div class="profile-card">
+                    <div class="profile-image">
+                        <img src="https://via.placeholder.com/200x200/0077ff/ffffff?text=DNK" alt="" id="aboutPhoto">
+                    </div>
+                    <div class="profile-info">
+                        <img src="diamond.jpg.jpg" alt="Diamond N. Karmon" id="aboutPhoto" 
+                            style="width: 200px; height: 200px;">
+                        <h3>Diamond N. Karmon</h3>
+                        <p class="title">IT Database Administration Student</p>
+                        <div class="profile-details">
+                            <div class="detail-item">
+                                <span class="label">📍 Location:</span>
+                                <span class="value">Liberia</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">🎓 Institution:</span>
+                                <span class="value">Starz University</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">📚 Field:</span>
+                                <span class="value">Database Administration</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">🎯 Status:</span>
+                                <span class="value">Current Student</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-links">
+                    <h4>Quick Links</h4>
+                    <a href="contact.html" class="btn">Get In Touch</a>
+                    <a href="index.html" class="btn btn-secondary">View My Work</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Add interactive features for the about page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to skill items on scroll
+            const skillItems = document.querySelectorAll('.skills-grid li');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateX(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            skillItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-20px)';
+                item.style.transition = `opacity 0.3s ease ${index * 0.1}s, transform 0.3s ease ${index * 0.1}s`;
+                observer.observe(item);
+            });
+
+            // Profile image interaction
+            const profileImage = document.getElementById('aboutPhoto');
+            if (profileImage) {
+                profileImage.addEventListener('click', function() {
+                    this.style.transform = this.style.transform === 'scale(1.1)' ? 'scale(1)' : 'scale(1.1)';
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Diamond</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h2 class="logo">Diamond</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="contact-container">
+    <div class="contact-header">
+        <h1>Contact Me</h1>
+        <p>Get in touch with me for any inquiries or collaborations. I'll get back to you as soon as possible.</p>
+    </div>
+
+    <div class="contact-content">
+        <div class="contact-form">
+            <h2>Send Message</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" placeholder="Type your message here..." rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+
+        <div class="contact-info">
+            <h2>Contact Information</h2>
+            <div class="info-item">
+                <h3>📞 Phone Numbers</h3>
+                <p>+231 886 084 415<br>+231 077 065 3844</p>
+            </div>
+            <div class="info-item">
+                <h3>📧 Email</h3>
+                <p>diamondnkarmon@gmail.com</p>
+            </div>
+            <div class="info-item">
+                <h3>📍 Location</h3>
+                <p>Liberia</p>
+            </div>
+            <div class="info-item">
+                <h3>🕒 Response Time</h3>
+                <p>Usually within 24 hours</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Confirmation Modal -->
+<div class="modal" id="confirmModal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Confirm Submission</h3>
+        <p>Are you sure you want to submit this form?</p>
+        <div class="modal-buttons">
+            <button id="confirmBtn" class="btn">Yes, Submit</button>
+            <button id="cancelBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Contact Form with Confirmation Modal
+    document.addEventListener('DOMContentLoaded', function() {
+        const contactForm = document.getElementById('contactForm');
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const closeBtn = document.querySelector('.close');
+        
+        let formData = null;
+
+        // Handle form submission
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Store form data
+            formData = new FormData(contactForm);
+            
+            // Show confirmation modal
+            confirmModal.style.display = 'flex';
+        });
+
+        // Confirm submission
+        confirmBtn.addEventListener('click', function() {
+            // Here you would typically send the form data to a server
+            // For now, we'll just show an alert and reset the form
+            alert('Thank you! Your message has been sent successfully.');
+            contactForm.reset();
+            confirmModal.style.display = 'none';
+            formData = null;
+        });
+
+        // Cancel submission
+        cancelBtn.addEventListener('click', function() {
+            confirmModal.style.display = 'none';
+            formData = null;
+        });
+
+        // Close modal with X button
+        closeBtn.addEventListener('click', function() {
+            confirmModal.style.display = 'none';
+            formData = null;
+        });
+
+        // Close modal when clicking outside
+        confirmModal.addEventListener('click', function(e) {
+            if (e.target === confirmModal) {
+                confirmModal.style.display = 'none';
+                formData = null;
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && confirmModal.style.display === 'flex') {
+                confirmModal.style.display = 'none';
+                formData = null;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
